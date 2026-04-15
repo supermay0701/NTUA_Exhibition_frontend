@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浮州印事 | 日結報表</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="reports">
+  <header class="topbar">
+    <div class="brand-lockup">
+      <p class="eyebrow">浮州印事</p>
+      <h1>日結報表</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">前台</a>
+      <a href="admin.html">後台作品</a>
+      <a href="dashboard.html">庫存儀表板</a>
+      <a href="reports.html" class="is-active">日結報表</a>
+      <button type="button" id="logout-button" class="button button-secondary">登出</button>
+    </nav>
+  </header>
+
+  <main class="stack-xl">
+    <section class="panel">
+      <form id="report-filter-form" class="toolbar">
+        <label class="stack-sm">
+          <span>查詢日期</span>
+          <input type="date" name="reportDate" required>
+        </label>
+        <button type="submit" class="button button-primary">查詢報表</button>
+        <button type="button" id="close-day-button" class="button button-danger">執行日結</button>
+      </form>
+      <p id="report-message" class="form-message" role="status"></p>
+    </section>
+
+    <section class="stats-grid" id="report-stats"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>創作者銷售摘要</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>創作者</th>
+              <th>售出件數</th>
+              <th>銷售金額</th>
+            </tr>
+          </thead>
+          <tbody id="creator-sales-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>當日訂單</h2>
+          <p class="muted">日結後將鎖定一般權限的調整。</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>訂單編號</th>
+              <th>時間</th>
+              <th>顧客</th>
+              <th>付款方式</th>
+              <th>狀態</th>
+              <th>金額</th>
+              <th>日結狀態</th>
+            </tr>
+          </thead>
+          <tbody id="report-orders-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+

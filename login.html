@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浮州印事 | 系統登入</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="login" class="page-auth">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="login-poster">
+        <p class="eyebrow">浮州印事</p>
+        <h1>展覽銷售系統</h1>
+        <div class="info-strip">
+          <span>展期｜2025 / 6 / 20 - 6 / 26</span>
+          <span>開放｜10:30-19:00</span>
+        </div>
+        <p class="muted small">開幕茶會｜2025 / 6 / 22（日）下午 2 點</p>
+        <p class="muted small">台北市和平東路一段 121 號 B1 展覽室（巷風堂 宣圖部）</p>
+      </div>
+      <form id="login-form" class="stack-lg">
+        <label class="stack-sm">
+          <span>帳號</span>
+          <input type="text" name="loginId" placeholder="staff01" required>
+        </label>
+        <label class="stack-sm">
+          <span>密碼</span>
+          <input type="password" name="password" placeholder="請輸入密碼" required>
+        </label>
+        <button type="submit" class="button button-primary button-block">登入</button>
+      </form>
+      <p class="muted small">
+        預設為 Demo 模式，可先用 <code>admin / admin123</code>、<code>creator / creator123</code>、<code>staff / staff123</code> 或 <code>viewer / viewer123</code> 體驗。
+      </p>
+      <p id="login-message" class="form-message" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
+

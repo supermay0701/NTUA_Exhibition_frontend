@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浮州印事 | 作品管理</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="assets/config.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="admin">
+  <header class="topbar">
+    <div class="brand-lockup">
+      <p class="eyebrow">浮州印事</p>
+      <h1>作品管理</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">前台</a>
+      <a href="admin.html" class="is-active">後台作品</a>
+      <a href="dashboard.html">庫存儀表板</a>
+      <a href="reports.html">日結報表</a>
+      <button type="button" id="logout-button" class="button button-secondary">登出</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="layout-two-column">
+      <section class="panel">
+      <div class="panel-head">
+        <h2>作品清單</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>作品</th>
+              <th>創作者</th>
+              <th>尺寸</th>
+              <th>售價</th>
+              <th>庫存</th>
+              <th>狀態</th>
+              <th>更新時間</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="admin-product-table"></tbody>
+        </table>
+      </div>
+      </section>
+
+      <aside class="panel panel-sticky">
+      <div class="panel-head">
+        <h2>作品表單</h2>
+      </div>
+
+      <form id="product-form" class="stack-lg">
+        <input type="hidden" name="productId">
+        <input type="hidden" name="creatorId">
+        <input type="hidden" name="soldQty" value="0">
+        <label class="stack-sm">
+          <span>創作者</span>
+          <select name="creatorSelect" id="creator-select"></select>
+        </label>
+        <p id="product-permission-note" class="muted small"></p>
+        <div class="grid-two">
+          <label class="stack-sm">
+            <span>作品名稱</span>
+            <input type="text" name="name" required>
+          </label>
+          <label class="stack-sm">
+            <span>作品尺寸（mm*mm）</span>
+            <input type="text" name="sizeMm" placeholder="例如：50*50" required>
+          </label>
+        </div>
+
+        <input type="hidden" name="stockQty" value="1">
+        <div class="grid-two">
+          <label class="stack-sm">
+            <span>售價</span>
+            <input type="number" name="price" min="0" step="1" required>
+          </label>
+          <label class="stack-sm">
+            <span>狀態</span>
+            <select name="status">
+              <option value="active">可售</option>
+              <option value="inactive">下架</option>
+              <option value="sold_out">售完（系統會依庫存自動判斷）</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="muted small">庫存固定為 1，由系統管理；作品售出後會自動轉為售完。</p>
+
+        <label class="stack-sm">
+          <span>圖片參照</span>
+          <input type="text" name="imageRef" placeholder="例如：seal-001.jpg、Google Drive 檔案 ID 或完整網址">
+        </label>
+
+        <button type="submit" class="button button-primary button-block">儲存作品</button>
+        <button type="button" id="product-reset" class="button button-secondary button-block">清空表單</button>
+        <p id="product-message" class="form-message" role="status"></p>
+      </form>
+
+      <section class="import-box stack-lg">
+        <div class="panel-head panel-head-tight">
+          <h3>Excel / CSV 匯入</h3>
+        </div>
+        <p class="muted small">欄位建議：創作者、作品名稱、作品尺寸、售價、圖片參照、狀態。</p>
+        <label class="stack-sm">
+          <span>選擇檔案</span>
+          <input id="import-file" type="file" accept=".xlsx,.xls,.csv">
+        </label>
+        <div class="actions">
+          <button type="button" id="import-template-button" class="button button-secondary">顯示匯入欄位</button>
+          <button type="button" id="import-submit-button" class="button button-primary">匯入作品</button>
+        </div>
+        <div id="import-preview" class="empty-state small">尚未選擇檔案。</div>
+        <p id="import-message" class="form-message" role="status"></p>
+      </section>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
+

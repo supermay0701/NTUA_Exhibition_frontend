@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浮州印事 | 前台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="pos" class="pos-page">
+  <header class="topbar">
+    <div class="brand-lockup">
+      <p class="eyebrow">浮州印事</p>
+      <h1>前台</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html" class="is-active">前台</a>
+      <a href="admin.html">後台作品</a>
+      <a href="dashboard.html">庫存儀表板</a>
+      <a href="reports.html">日結報表</a>
+      <button type="button" id="logout-button" class="button button-secondary">登出</button>
+    </nav>
+  </header>
+
+  <main class="stack-lg">
+    <section class="pos-mobile-summary" aria-label="前台快速操作">
+      <a href="#order-panel" class="button button-primary pos-quick-link">
+        <span>查看訂單</span>
+        <strong id="mobile-cart-total">0 件｜NT$0</strong>
+      </a>
+    </section>
+
+    <section class="layout-two-column pos-layout">
+      <section id="product-panel" class="panel">
+      <div class="panel-head">
+        <div class="stack-sm">
+          <h2>作品列表</h2>
+          <p class="muted small">先選作品，再前往下方建立訂單。</p>
+        </div>
+        <div class="filters-row">
+          <label class="search-field compact-field stack-sm">
+            <span class="field-label">銷售狀態</span>
+            <select id="product-status-filter">
+              <option value="active">可售作品</option>
+              <option value="all">不限狀態</option>
+              <option value="sold_out">售完</option>
+              <option value="inactive">下架</option>
+            </select>
+          </label>
+          <label class="search-field compact-field stack-sm">
+            <span class="field-label">創作者</span>
+            <select id="creator-filter">
+              <option value="">全部創作者</option>
+            </select>
+          </label>
+          <label class="search-field compact-field stack-sm">
+            <span class="field-label">搜尋作品</span>
+            <input id="product-search" type="search" placeholder="輸入作品名稱">
+          </label>
+        </div>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+      </section>
+
+      <aside id="order-panel" class="panel panel-sticky pos-order-panel">
+      <div class="panel-head">
+        <div class="stack-sm">
+          <h2>訂單摘要</h2>
+          <p id="cart-count-badge" class="muted small">尚未加入作品</p>
+          <a href="#product-panel" class="button button-secondary pos-order-back-link">查看作品</a>
+        </div>
+      </div>
+
+      <div id="cart-list" class="cart-list empty-state">尚未加入作品。</div>
+
+      <form id="order-form" class="stack-lg">
+        <div class="summary-card">
+          <div class="summary-row"><span>總計</span><strong id="total-amount">NT$0</strong></div>
+        </div>
+
+        <div class="grid-two">
+          <label class="stack-sm">
+            <span>付款方式</span>
+            <select name="paymentMethod" required>
+              <option value="cash">現場現金</option>
+              <option value="bank_transfer">線上轉帳</option>
+              <option value="cod">宅配貨到付款</option>
+            </select>
+          </label>
+          <label class="stack-sm">
+            <span>訂單狀態</span>
+            <select name="orderStatus" required>
+              <option value="completed">已完成</option>
+              <option value="processing">處理中</option>
+              <option value="ready_to_ship">待出貨</option>
+              <option value="shipped">已出貨</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-two">
+          <label class="stack-sm">
+            <span>顧客姓名</span>
+            <input type="text" name="customerName" placeholder="可選填">
+          </label>
+          <label class="stack-sm">
+            <span>電話</span>
+            <input type="tel" name="customerPhone" placeholder="0912...">
+          </label>
+        </div>
+
+        <label class="stack-sm">
+          <span>地址</span>
+          <input type="text" name="customerAddress" placeholder="宅配需求可填">
+        </label>
+
+        <label class="stack-sm">
+          <span>備註</span>
+          <textarea name="remarks" rows="3" placeholder="例如：晚點取貨、需宅配"></textarea>
+        </label>
+
+        <button type="submit" class="button button-primary button-block">建立訂單</button>
+        <p id="order-message" class="form-message" role="status"></p>
+      </form>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
+
